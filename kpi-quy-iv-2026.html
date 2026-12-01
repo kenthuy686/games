@@ -197,6 +197,40 @@ ul.tasks.backlog li{border-color:var(--amber-border);background:var(--amber-bg)}
 .deadline-box .dl-title{font-size:17px;font-weight:800;color:var(--red-ink);margin:0 0 4px}
 .deadline-box p{margin:0;font-size:13.5px}
 
+/* ===== Tổng hợp theo khối (mặt tiền) ===== */
+.block-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.block-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px;background:none;border-top:0;border-left:0;border-right:0;font:inherit;color:var(--ink);text-align:left;width:100%;cursor:pointer}
+.block-row:last-child{border-bottom:0}
+.block-row .b-name{font-weight:600}
+.block-row .b-nums{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.block-row .b-flag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.block-row .b-flag.red{background:var(--red-bg);color:var(--red-ink)}
+.block-row .b-flag.amber{background:var(--amber-bg);color:var(--amber)}
+.block-row .b-flag.green{background:var(--green-bg);color:var(--green)}
+@media (max-width:700px){.block-rows{grid-template-columns:1fr}}
+
+/* ===== Chi tiết trong Tổng quan — đóng sẵn ===== */
+details.mini-details{margin-top:14px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:4px 18px 14px}
+details.mini-details>summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--navy);padding:12px 0 4px;list-style:none}
+details.mini-details>summary::-webkit-details-marker{display:none}
+details.mini-details>summary::before{content:"▸ "}
+details.mini-details[open]>summary::before{content:"▾ "}
+details.mini-details .panel{box-shadow:none;margin-top:12px}
+
+/* ===== Phụ lục chi tiết — đóng mặc định, bấm mới mở ===== */
+.appendix-intro{margin-top:40px;border-top:3px solid var(--ink);padding-top:18px}
+.appendix-intro h2{margin:0 0 4px;font-size:22px;font-weight:800}
+.appendix-intro p{margin:0 0 12px;font-size:13.5px;color:var(--muted);max-width:860px}
+.appendix-actions{display:flex;flex-wrap:wrap;gap:8px}
+.appendix-actions button{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+section.group.appendix .sec-head{align-items:center}
+.sec-toggle{margin-left:auto;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:2.25rem}
+.sec-toggle[aria-expanded="true"]{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+section.group.appendix .sec-body{margin-top:14px}
+section.group.appendix.collapsed .sec-body{display:none}
+section.group.appendix.collapsed{margin-top:22px}
+section.group.appendix.collapsed .sec-head{border-bottom:1px solid var(--line);margin-bottom:0}
+
 /* ===== Bảng khó khăn theo đơn vị — xếp chồng trên mobile ===== */
 @media (max-width:900px){
   table.diff thead{display:none}
@@ -236,11 +270,12 @@ ul.tasks.backlog li{border-color:var(--amber-border);background:var(--amber-bg)}
 
 <!-- ============ SIDEBAR / MỤC LỤC ============ -->
 <aside class="sidebar" aria-label="Mục lục theo nhóm đơn vị">
-  <div class="side-label">Mục lục — lọc theo nhóm</div>
+  <div class="side-label">Tổng quan — hiển thị ngay</div>
   <nav id="toc">
 
     <button class="nav-item active" data-filter="all"><span class="dot" style="background:var(--navy)"></span>Tất cả</button>
     <button class="nav-item" data-filter="tong-quan"><span class="dot" style="background:#1d7a3a"></span>Tổng quan toàn phường</button>
+    <div class="side-label" style="margin-left:8px">Phụ lục chi tiết — bấm để mở</div>
     <button class="nav-item" data-filter="btv"><span class="dot" style="background:#b4232a"></span>Danh mục Ban Thường vụ<span class="cnt">40/43 ✓</span></button>
     <button class="nav-item" data-filter="nhom-01"><span class="dot" style="background:var(--red)"></span>Nhóm 01 — Lãnh đạo<span class="cnt">12 đ/c</span></button>
     <button class="nav-item" data-filter="khoi-dang"><span class="dot" style="background:#b4232a"></span>Khối Đảng<span class="cnt">5 đv</span></button>
@@ -293,7 +328,7 @@ ul.tasks.backlog li{border-color:var(--amber-border);background:var(--amber-bg)}
 
   <div class="hero">
     <h1>Tiến độ đăng ký công việc trên Hệ thống KPI — Quý IV/2026</h1>
-    <p>Phường Tân Phú · Bảng chính gồm 03 phần: <b>Tổng quan</b> toàn phường, <b>Danh mục Ban Thường vụ</b> và <b>Nhóm 01</b> — nhiệm vụ cụ thể của từng đồng chí lãnh đạo, bấm mở từng người để xem ngay phần tồn đọng. Các khối Đảng, HĐND, MTTQ, UBND (cơ quan chuyên môn, hành chính và trường học, đơn vị sự nghiệp công lập) cùng Lực lượng vũ trang xem qua mục lục bên trái.</p>
+    <p>Phường Tân Phú · Trang này chỉ hiển thị <b>số tổng quan</b> toàn phường và tổng hợp theo từng khối. Toàn bộ nội dung chi tiết — danh mục Ban Thường vụ, nhiệm vụ từng đồng chí Nhóm 01, từng đơn vị, lưu ý, đề xuất và khó khăn — nằm ở <b>Phụ lục chi tiết</b> ở cuối trang: bấm vào từng mục mới mở ra xem.</p>
     <div class="hero-meta">
       <span class="chip solid">📅 Số liệu chốt ngày 29 tháng 11 năm 2026</span>
       <span class="chip">65 đơn vị · 676 người dùng · 672 thuộc diện đánh giá</span>
@@ -318,7 +353,23 @@ ul.tasks.backlog li{border-color:var(--amber-border);background:var(--amber-bg)}
       <div class="kpi"><div class="k-label">Xếp loại Quý IV/2026</div><div class="k-value">0 <small>/ 672 — chưa chốt</small></div><div class="k-sub">Hạn chốt của kỳ: <b>15/12/2026</b>. Điểm KPI trung bình Quý III/2026: <b>92,22/100</b></div><div class="bar amber"><i style="width:0%"></i></div></div>
       <div class="kpi"><div class="k-label">Nội dung BTV đã hoàn thành</div><div class="k-value">40 <small>/ 43 (93,0%)</small></div><div class="k-sub">Giữ nguyên theo đối chiếu ngày 29/11/2026. Còn <b>01</b> nội dung chưa hoàn thành (TT 29) và <b>02</b> nội dung hoàn thành một phần (TT 14, TT 24) — hạn chung 15/12/2026. Xem bóc tách tại mục II và Nhóm 01</div><div class="bar"><i style="width:93%"></i></div></div>
     </div>
-    <div class="panel" style="margin-top:14px;border-color:var(--amber-border)">
+    <div class="panel" style="margin-top:14px">
+      <h3>Tổng hợp theo khối — bấm vào từng khối để mở chi tiết ở Phụ lục</h3>
+      <div class="block-rows">
+        <button class="block-row" data-goto="btv"><span class="b-name">Danh mục Ban Thường vụ</span><span class="b-flag amber">3 chưa xong</span><span class="b-nums">40/43 HT</span></button>
+        <button class="block-row" data-goto="nhom-01"><span class="b-name">Nhóm 01 — Lãnh đạo (12 đ/c)</span><span class="b-flag amber">8 tồn · 29 chờ ĐG</span><span class="b-nums">254 NV</span></button>
+        <button class="block-row" data-goto="khoi-dang"><span class="b-name">Khối Đảng</span><span class="b-flag green">Ổn định</span><span class="b-nums">20 người · 329 NV</span></button>
+        <button class="block-row" data-goto="khoi-hdnd"><span class="b-name">Khối HĐND</span><span class="b-flag red">2 đơn vị chưa nhập danh mục</span><span class="b-nums">2 người · 36 NV</span></button>
+        <button class="block-row" data-goto="khoi-mttq"><span class="b-name">Khối MTTQ</span><span class="b-flag amber">1 NV chưa giao</span><span class="b-nums">10 người · 174 NV</span></button>
+        <button class="block-row" data-goto="khoi-ubnd"><span class="b-name">Khối UBND — cơ quan chuyên môn</span><span class="b-flag amber">47 NV chưa giao</span><span class="b-nums">88 người · 1.665 NV</span></button>
+        <button class="block-row" data-goto="truong-hoc"><span class="b-name">Trường học &amp; đơn vị sự nghiệp</span><span class="b-flag amber">2 chưa có SPCV</span><span class="b-nums">548 người · 9.125 NV</span></button>
+        <button class="block-row" data-goto="vu-trang"><span class="b-name">Lực lượng vũ trang / Khác</span><span class="b-flag amber">15 NV chưa giao</span><span class="b-nums">2 người · 41 NV</span></button>
+      </div>
+      <p class="footnote" style="margin-top:8px">Số liệu chốt ngày 29 tháng 11 năm 2026. Chi tiết từng khối, từng đơn vị và từng đồng chí nằm trong Phụ lục chi tiết bên dưới — bấm vào dòng khối hoặc dùng mục lục để mở đúng mục cần xem.</p>
+    </div>
+    <details class="mini-details">
+      <summary>Xem thêm: biến động so với 25/11/2026 · 144 nhiệm vụ tập thể chưa giao · ghi chú phạm vi tính</summary>
+    <div class="panel" style="border-color:var(--amber-border)">
       <h3>🔄 Biến động so với ngày 25/11/2026</h3>
       <ol class="rec">
         <li><b>Diện đánh giá giảm từ 674 xuống 672 người; cá nhân có SPCV giảm từ 674 xuống 670 người.</b> Toàn phường còn 02 cá nhân chưa có SPCV, đều thuộc Tổ 4–5 tuổi, Trường Mầm non Phượng Hồng (tổ có 11/13 người có SPCV).</li>
@@ -342,7 +393,18 @@ ul.tasks.backlog li{border-color:var(--amber-border);background:var(--amber-bg)}
         <p class="footnote" style="margin-top:4px">* Số chưa giao của trường được ghi tại đơn vị trường trong báo cáo; phần thống kê nhiệm vụ cá nhân của trường học ở mục Đơn vị trực thuộc đã gộp trường + các tổ.</p>
       </div>
           </div>
+    </details>
   </section>
+
+  <!-- ===== PHỤ LỤC CHI TIẾT ===== -->
+  <div class="appendix-intro" id="phu-luc">
+    <h2>Phụ lục chi tiết</h2>
+    <p>Toàn bộ nội dung chi tiết của báo cáo nằm tại đây và <b>đóng sẵn</b> để trang gọn: bấm nút <b>“Mở chi tiết”</b> ở từng mục (hoặc chọn mục trong mục lục) mới xem được bảng, danh sách nhiệm vụ và nội dung đầy đủ của mục đó. Số liệu trong phụ lục giữ nguyên như báo cáo đã duyệt.</p>
+    <div class="appendix-actions">
+      <button type="button" id="openAllAppx">Mở tất cả phụ lục</button>
+      <button type="button" id="closeAllAppx">Thu gọn tất cả</button>
+    </div>
+  </div>
 
   <!-- ===== DANH MỤC BAN THƯỜNG VỤ ===== -->
   <section class="group" id="sec-btv" data-group="btv">
@@ -1190,6 +1252,70 @@ ul.tasks.backlog li{border-color:var(--amber-border);background:var(--amber-bg)}
     apply();
   });
   apply();
+})();
+</script>
+<script>
+(function(){
+  // ===== Phụ lục chi tiết: đóng mặc định, bấm mới mở =====
+  var DETAIL = ['btv','nhom-01','khoi-dang','khoi-hdnd','khoi-mttq','khoi-ubnd','truong-hoc','vu-trang','bao-dong','de-xuat','kho-khan'];
+  var secs = [];
+  DETAIL.forEach(function(g){
+    var sec = document.querySelector('section.group[data-group="'+g+'"]');
+    if(!sec) return;
+    sec.classList.add('appendix','collapsed');
+    var head = sec.querySelector('.sec-head');
+    var body = document.createElement('div');
+    body.className = 'sec-body';
+    var node = head.nextSibling;
+    var nodes = [];
+    while(node){ nodes.push(node); node = node.nextSibling; }
+    nodes.forEach(function(n){ body.appendChild(n); });
+    sec.appendChild(body);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sec-toggle';
+    btn.setAttribute('aria-expanded','false');
+    btn.textContent = '▸ Mở chi tiết';
+    btn.addEventListener('click', function(){ setOpen(sec, sec.classList.contains('collapsed')); });
+    head.appendChild(btn);
+    sec._toggle = btn;
+    secs.push(sec);
+  });
+  function setOpen(sec, open){
+    sec.classList.toggle('collapsed', !open);
+    if(sec._toggle){
+      sec._toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sec._toggle.textContent = open ? '▾ Thu gọn' : '▸ Mở chi tiết';
+    }
+  }
+  function openGroup(g){
+    var sec = document.querySelector('section.group[data-group="'+g+'"]');
+    if(sec && sec.classList.contains('appendix')) setOpen(sec, true);
+  }
+  // Mở đúng mục trước khi cơ chế lọc/cuộn của trang chạy (bắt sự kiện ở pha capture)
+  document.addEventListener('click', function(e){
+    var nav = e.target.closest ? e.target.closest('.nav-item[data-filter], [data-goto]') : null;
+    if(nav){
+      var g = nav.getAttribute('data-filter') || nav.getAttribute('data-goto');
+      if(g && g !== 'all' && g !== 'tong-quan') openGroup(g);
+      return;
+    }
+    var unitBtn = e.target.closest ? e.target.closest('[data-unit]') : null;
+    if(unitBtn){
+      var el = document.getElementById(unitBtn.getAttribute('data-unit'));
+      var sec = el ? el.closest('section.group') : null;
+      if(sec && sec.classList.contains('appendix')) setOpen(sec, true);
+    }
+  }, true);
+  // Tìm kiếm: tự mở các mục phụ lục để thấy kết quả; ô “chỉ xem lưu ý” mở mục Lưu ý tổng hợp
+  var q = document.getElementById('q');
+  if(q){ q.addEventListener('input', function(){ if(q.value.trim()){ secs.forEach(function(s){ setOpen(s, true); }); } }); }
+  var alertBtn = document.getElementById('alertOnly');
+  if(alertBtn){ alertBtn.addEventListener('click', function(){ if(alertBtn.getAttribute('aria-pressed') === 'true') openGroup('bao-dong'); }); }
+  var openAll = document.getElementById('openAllAppx');
+  var closeAll = document.getElementById('closeAllAppx');
+  if(openAll){ openAll.addEventListener('click', function(){ secs.forEach(function(s){ setOpen(s, true); }); }); }
+  if(closeAll){ closeAll.addEventListener('click', function(){ secs.forEach(function(s){ setOpen(s, false); }); document.getElementById('phu-luc').scrollIntoView({behavior:'smooth', block:'start'}); }); }
 })();
 </script>
 </body>
